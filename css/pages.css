@@ -6,8 +6,8 @@ html[lang=ar] .hero h1{line-height:1.28;letter-spacing:0;font-size:clamp(44px,5.
 .hero .sub{font-size:19px;color:var(--ink2);max-width:470px}
 .hero .ctas{display:flex;align-items:center;gap:22px;margin:30px 0 26px;flex-wrap:wrap}
 .proof{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink2)}
-.proof span{display:inline-flex;align-items:center;gap:8px}
-.proof span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay)}
+.proof>span{display:inline-flex;align-items:center;gap:8px}
+.proof>span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--clay)}
 .hero .fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease) .35s,transform 1s var(--ease) .35s}
 .ready .hero .fade{opacity:1;transform:none}
 .ready .hero .fade.f2{transition-delay:.5s}.ready .hero .fade.f3{transition-delay:.65s}
@@ -30,8 +30,8 @@ svg.ln *{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-
 svg.ln .acc{stroke:var(--clay)}
 svg.ln .soft{stroke:var(--mute)}
 svg.ln .fillp{fill:var(--paper)}
-svg.ln .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease2)}
-.ready svg.ln.hero-ref .draw,.in svg.ln .draw,svg.ln.in .draw{stroke-dashoffset:0}
+svg.ln .draw{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.8s var(--ease2),opacity .2s}
+.ready svg.ln.hero-ref .draw,.in svg.ln .draw,svg.ln.in .draw{stroke-dashoffset:0;opacity:1}
 .carriage{animation:car 7s var(--ease2) infinite;animation-delay:1.6s}
 .springs{transform-box:fill-box;transform-origin:left center;animation:spr 7s var(--ease2) infinite;animation-delay:1.6s}
 @keyframes car{0%,6%{transform:translateX(0)}44%,52%{transform:translateX(86px)}94%,100%{transform:translateX(0)}}
@@ -155,7 +155,7 @@ html[lang=ar] .day small{letter-spacing:0}
 .slot .pick{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:20px;transition:transform .4s var(--ease)}
 .slot.on .pick{background:var(--clay);border-color:var(--clay);transform:rotate(45deg)}
 .empty{padding:40px;text-align:center;color:var(--ink2);border:1px dashed var(--line);border-radius:20px}
-.bk-layout{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start;padding:20px 0 120px}
+.bk-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start;padding:20px 0 120px}
 .panel{position:sticky;top:calc(var(--hdr) + 24px);background:var(--paper);border-radius:28px;padding:28px;box-shadow:inset 0 0 0 1px var(--line)}
 .panel h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:6px}
 .panel .sel{padding:16px;border-radius:16px;background:var(--bone);margin:16px 0 20px;font-size:15px;min-height:62px}
@@ -245,7 +245,7 @@ html[lang=ar] .quote{line-height:1.6}
   .visit{grid-template-columns:1fr}
   .crow{grid-template-columns:140px 1fr;gap:20px}
   .crow ul,.crow .go{grid-column:1/-1}
-  .bk-layout{grid-template-columns:1fr}
+  .bk-layout{grid-template-columns:minmax(0,1fr)}
   .panel{position:static}
   .plans{grid-template-columns:1fr}
   .split,.train{grid-template-columns:1fr;gap:30px}
@@ -284,7 +284,7 @@ html[lang=ar] .quote{line-height:1.6}
 }
 .hpic{position:absolute;top:54px;left:24px;width:27%;background:#fff;padding:7px 7px 9px;border-radius:14px;box-shadow:0 18px 34px -18px rgba(38,41,43,.45);transform:rotate(-3deg);z-index:2}
 html[dir=rtl] .hpic{left:auto;right:24px;transform:rotate(3deg)}
-.hpic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.hpic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .hpic figcaption{font-size:11px;color:var(--ink2);margin-top:6px;text-align:center}
 .vcard .front{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:22px}
 @media (max-width:600px){.hpic{top:46px;left:16px;padding:5px 5px 7px}.hpic figcaption{font-size:10px}}
@@ -295,3 +295,6 @@ html[dir=rtl] .hpic{left:auto;right:24px;transform:rotate(3deg)}
 @keyframes fadeUp{to{opacity:1;transform:none}}
 .ready .mask>span,.ready .hero .fade{animation:none}
 @media (max-width:600px){.stage svg.ref{bottom:13%}.stage .caption{bottom:12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){svg.ln .draw{stroke-dashoffset:0;opacity:1}}
+
+.bk-layout>*{min-width:0}
