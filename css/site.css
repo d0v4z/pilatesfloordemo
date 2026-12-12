@@ -180,3 +180,4 @@ html[dir=rtl] .modal .x{right:auto;left:14px}
 @keyframes dotIn{from{transform:scale(0);opacity:0}}
 @keyframes txtIn{from{opacity:0;transform:translateY(6px)}}
 @media (max-width:600px){.logo svg{height:34px}}
+.logo,.logo svg{direction:ltr;unicode-bidi:isolate}
