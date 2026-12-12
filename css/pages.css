@@ -20,8 +20,8 @@ html[dir=rtl] .stage .tag{left:auto;right:24px;letter-spacing:0;font-size:14px}
 .stage svg.ref{position:absolute;left:4%;right:4%;bottom:9%;width:92%}
 .breath{position:absolute;right:24px;top:20px;font-family:"Bodoni Moda","Noto Naskh Arabic",serif;font-style:italic;font-size:26px;height:34px;min-width:110px;text-align:right}
 html[dir=rtl] .breath{right:auto;left:24px;text-align:left;font-style:normal}
-.breath span{position:absolute;inset:0;animation:bIn 7s var(--ease2) infinite}
-.breath span+span{animation-name:bOut}
+.breath>span{position:absolute;inset:0;animation:bIn 7s var(--ease2) infinite}
+.breath>span+span{animation-name:bOut}
 @keyframes bIn{0%,4%{opacity:0;transform:translateY(8px)}10%,42%{opacity:1;transform:none}48%,100%{opacity:0;transform:translateY(-8px)}}
 @keyframes bOut{0%,52%{opacity:0;transform:translateY(8px)}60%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-8px)}}
 .stage .caption{position:absolute;left:24px;bottom:18px;right:24px;display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
