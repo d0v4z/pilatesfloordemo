@@ -298,3 +298,4 @@ html[dir=rtl] .hpic{left:auto;right:24px;transform:rotate(3deg)}
 @media (prefers-reduced-motion:reduce){svg.ln .draw{stroke-dashoffset:0;opacity:1}}
 
 .bk-layout>*{min-width:0}
+html[dir=rtl] .stage svg.hero-ref{transform:scaleX(-1)}
